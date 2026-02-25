@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OUR SERVICES</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body, html {
+        height: 100%;
+        width: 100%;
+        overflow: hidden;
+        background: linear-gradient(135deg, #3b0000, #7a0000, #a30000);
+        position: relative;
+    }
+
+    /* Particle canvas */
+    #particles {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+    }
+
+    .glass-container {
+        position: relative;
+        z-index: 1;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border-radius: 20px;
+        padding: 60px 40px;
+        text-align: center;
+        width: 90%;
+        max-width: 750px;
+        border: 1px solid rgba(255, 215, 0, 0.3);
+        box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+        color: white;
+        animation: float 6s ease-in-out infinite;
+    }
+
+    .glass-container h1 {
+        font-size: 50px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        background: linear-gradient(90deg, #ffd700 20%, #ffffff 40%, #ffd700 60%);
+        background-size: 200% auto;
+        color: transparent;
+        -webkit-background-clip: text;
+        background-clip: text;
+        animation: shimmer 3s linear infinite;
+    }
+
+    @keyframes shimmer {
+        0% { background-position: -200% center; }
+        100% { background-position: 200% center; }
+    }
+
+    .divider {
+        width: 120px;
+        height: 4px;
+        margin: 25px auto;
+        background: linear-gradient(to right, #ffd700, #ffcc00);
+        border-radius: 3px;
+    }
+
+    .glass-container p {
+        font-size: 20px;
+        color: #f5e6c8;
+        margin-bottom: 35px;
+        line-height: 1.6;
+    }
+
+    .btn {
+        padding: 14px 40px;
+        background: linear-gradient(45deg, #ffd700, #ffb700);
+        color: #5a0000;
+        border: none;
+        border-radius: 30px;
+        font-size: 16px;
+        font-weight: bold;
+        text-decoration: none;
+        transition: 0.4s ease;
+        box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
+    }
+
+    .btn:hover {
+        transform: scale(1.08);
+        box-shadow: 0 10px 30px rgba(255, 215, 0, 0.7);
+    }
+
+    /* Floating animation */
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0px); }
+    }
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+<br>
+<center>
+<div class="glass-container">
+    <h1>AIRTEL PAYMENTS BANK</h1>
+<div class="divider"></div>
+<br>
+
+    <h1>Chiku Piku Comunications</h1>
+    <div class="divider"></div>
+    <p>
+        Experience elite financial services crafted for excellence, security,
+        and long-term prosperity. Your wealth deserves premium protection.
+    </p>
+ <a href="chikupikucomunications.html" class="btn">Tap to Explore our WEBSITE </a>
+</div>
+</center>
+<script>
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+
+let width = canvas.width = window.innerWidth;
+let height = canvas.height = window.innerHeight;
+
+const particlesArray = [];
+const PARTICLE_COUNT = 80;
+
+class Particle {
+    constructor() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.size = Math.random() * 3 + 1;
+        this.speedX = (Math.random() - 0.5) * 1;
+        this.speedY = (Math.random() - 0.5) * 1;
+        this.color = 'rgba(255, 215, 0,' + (Math.random() * 0.8 + 0.2) + ')';
+    }
+    update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+
+        if(this.x > width || this.x < 0) this.speedX *= -1;
+        if(this.y > height || this.y < 0) this.speedY *= -1;
+    }
+    draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+    }
+}
+
+function init() {
+    for(let i = 0; i < PARTICLE_COUNT; i++) {
+        particlesArray.push(new Particle());
+    }
+}
+
+function animate() {
+    ctx.clearRect(0, 0, width, height);
+    for(let i = 0; i < particlesArray.length; i++) {
+        particlesArray[i].update();
+        particlesArray[i].draw();
+    }
+    requestAnimationFrame(animate);
+}
+
+window.addEventListener('resize', () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+});
+
+init();
+animate();
+</script>
+
+</body>
+</html>

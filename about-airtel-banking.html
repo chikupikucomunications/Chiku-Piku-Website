@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | Airtel Banking Partner - Chiku Piku Communications</title>
+
+<style>
+:root {
+    --primary-color: #e60000; /* Airtel Red */
+    --accent-color: #ff5e5e;
+    --bg-color: #fdf5f5;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    margin: 0;
+    color: #333;
+}
+
+/* HERO SECTION */
+.hero {
+    background: url('airtel-hero.jpg') no-repeat center center/cover;
+    height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+    position: relative;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left:0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: #25D366;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #1ebe5d;
+}
+
+/* ABOUT CARD */
+.card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    max-width: 500px;
+    text-align: center;
+    margin: -75px auto 50px auto; /* Pull up above hero bottom */
+    position: relative;
+    z-index: 2;
+}
+
+.slider-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    border: 4px solid var(--primary-color);
+    overflow: hidden;
+}
+
+.slider-container img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    animation: slideAnimation 10s infinite;
+}
+
+.slider-container img:nth-child(2) {
+    animation-delay: 5s;
+}
+
+@keyframes slideAnimation {
+    0% { opacity: 0; transform: scale(1.1); }
+    5% { opacity: 1; transform: scale(1); }
+    45% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+h1.card-title {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.owner-name {
+    font-weight: bold;
+    color: var(--accent-color);
+    display: block;
+    margin-bottom: 1rem;
+}
+
+p.card-text {
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+.location-tag {
+    background: #ffe6e6;
+    color: var(--primary-color);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    display: inline-block;
+}
+
+.highlight {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+@media(max-width:768px){
+    .hero h1 {
+        font-size: 2rem;
+    }
+    .hero p {
+        font-size: 1rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Authorized Airtel Payments Bank Partner</h1>
+        <p>Fast, secure, and local banking solutions for Petarwar residents and businesses.</p>
+        <a href="https://portal.airtelbank.com/RetailerPortal/" class="btn">TEZ Portal</a>
+    </div>
+</section>
+<br>
+<!-- ABOUT CARD -->
+<div class="card">
+    <div class="slider-container">
+        <img src="owner.jpg" alt="Tikeshwar Mahto">
+        <img src="airtel-logo.jpg" alt="Airtel Payments Bank Logo">
+    </div>
+
+    <h1 class="card-title">About Us</h1>
+    <span class="owner-name">Airtel Payments Bank Partner - Tikeshwar Mahto</span>
+    
+    <p class="card-text">
+        <span class="highlight">Chiku Piku Communications</span> is an authorized <strong>Airtel Payments Bank</strong> business partner in Petarwar. 
+        We provide seamless banking services including cash deposits, withdrawals, AEPS transactions, and digital payments, making banking easy and accessible for residents and local businesses.
+    </p>
+
+    <div class="location-tag">
+        📍 Near Lukaiya Bus Stop, NH-320, Petarwar
+    </div>
+</div>
+
+</body>
+</html>

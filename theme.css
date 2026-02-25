@@ -1,0 +1,16 @@
+/* Branding Overrides */
+:root {
+    --primary-color: #004a99;    /* Professional Blue */
+    --secondary-color: #ff7b00;  /* Action Orange */
+    --success-color: #28a745;
+    --card-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.card {
+    border-top: 4px solid var(--secondary-color);
+    box-shadow: var(--card-shadow);
+}
+
+header {
+    background: linear-gradient(90deg, var(--primary-color), #0066cc);
+}

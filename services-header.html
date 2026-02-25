@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Our Services</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+        background-color: #f8f5f0;
+    }
+
+    .hero {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        background: linear-gradient(135deg, #5a0000, #8b0000, #b22222);
+        color: #ffffff;
+        padding: 20px;
+    }
+
+    .hero h1 {
+        font-size: 52px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #ffd700;
+        animation: fadeInDown 1.2s ease forwards;
+        opacity: 0;
+    }
+
+    .hero p {
+        margin-top: 20px;
+        font-size: 20px;
+        color: #f5e6c8;
+        max-width: 650px;
+        animation: fadeInUp 1.5s ease forwards;
+        opacity: 0;
+    }
+
+    .line {
+        width: 100px;
+        height: 4px;
+        background: linear-gradient(to right, #ffd700, #ffcc00);
+        margin: 30px auto;
+        border-radius: 2px;
+        animation: fadeIn 2s ease forwards;
+        opacity: 0;
+    }
+
+    .btn {
+        margin-top: 35px;
+        padding: 14px 38px;
+        background: linear-gradient(45deg, #ffd700, #ffb700);
+        color: #5a0000;
+        border: none;
+        border-radius: 30px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s ease;
+        text-decoration: none;
+        font-weight: bold;
+        box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+    }
+
+    .btn:hover {
+        background: linear-gradient(45deg, #ffcc00, #ffaa00);
+        transform: scale(1.08);
+        box-shadow: 0 8px 25px rgba(255, 215, 0, 0.6);
+    }
+
+    @keyframes fadeInDown {
+        from {
+            transform: translateY(-40px);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            transform: translateY(40px);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes fadeIn {
+        to {
+            opacity: 1;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+    <h1>Explore Our Services</h1>
+    <div class="line"></div>
+    <p>Premium financial and business solutions designed to elevate your success with excellence and trust.</p>
+    <a href="airtel-banking-services.html" class="btn">Learn More</a>
+</header>
+
+</body>
+</html>
